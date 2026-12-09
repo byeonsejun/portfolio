@@ -145,7 +145,7 @@ export const projects: readonly Project[] = [
     slug: "meisho-japan",
     name: "명당재팬",
     tagline:
-      "일본 복권 1등 판매점(명당) 157곳을 지도에 모은, 한국인 여행자용 정적 사이트",
+      "일본 복권 1등 판매점(명당) 161곳을 지도에 모은 한국인 여행자용 정적 사이트와, 그 사이트를 감싼 안드로이드 웹뷰 앱",
     role: "제품 정의 · 의사결정 · 검수는 직접, 구현은 Claude Code",
     order: 2,
     cover: {
@@ -155,9 +155,9 @@ export const projects: readonly Project[] = [
     metrics: [
       {
         label: "판매점",
-        value: "157곳",
+        value: "161곳",
         kind: "measured",
-        note: "지도 핀 100% · 자동 73 · 수동 확인 84",
+        note: "지도 핀 100% · 자동 77 · 수동 확인 84",
       },
       {
         label: "하드코딩 색",
@@ -169,15 +169,21 @@ export const projects: readonly Project[] = [
       },
       {
         label: "단위 테스트",
-        value: "591건",
+        value: "659건",
         kind: "measured",
         note: "Vitest · 파서는 실제 기사 HTML fixture",
       },
       {
         label: "E2E",
-        value: "62건",
+        value: "72건",
         kind: "measured",
-        note: "Playwright · CLS · 출처 정적 렌더 · 글꼴 로딩 순서 회귀 테스트 포함 · 3건은 조건부 skip",
+        note: "Playwright · CLS · 출처 정적 렌더 · 글꼴 로딩 순서 회귀 테스트 포함 · 일부는 조건부 skip",
+      },
+      {
+        label: "앱 · 알림 서버 테스트",
+        value: "56건",
+        kind: "measured",
+        note: "Jest 38건(앱 · 브리지 · 등급 판정 화면) · Vitest 18건(알림 서버)",
       },
       {
         label: "CLS (데스크톱)",
@@ -205,7 +211,7 @@ export const projects: readonly Project[] = [
         label: "운영 비용",
         value: "0원",
         kind: "measured",
-        note: "유료 API · API 키 없음",
+        note: "유료 API 없음 · 앱 알림도 Cloudflare Workers · D1 · FCM 무료 범위",
       },
       {
         label: "핀 규칙",
@@ -217,7 +223,19 @@ export const projects: readonly Project[] = [
         label: "수집",
         value: "GitHub Actions cron",
         kind: "structural",
-        note: "번호는 추첨 뒤 자동 커밋 · 판매점은 데이터 PR",
+        note: "번호는 추첨 뒤 자동 커밋 · 판매점은 데이터 PR · 늦게 돈 실행이 놓친 회차는 다음 실행이 채움",
+      },
+      {
+        label: "앱 ↔ 웹 브리지",
+        value: "nonce 검증",
+        kind: "structural",
+        note: "실행마다 새 값 · 메인 프레임에만 주입 · 일반 브라우저는 웹 API로 대체",
+      },
+      {
+        label: "결과 알림",
+        value: "Workers cron + D1",
+        kind: "structural",
+        note: "보내기 전에 구독을 지우며 가져와 중복 발송 없음 · 일시 오류만 최대 6번 재시도",
       },
     ],
     screens: [
@@ -269,7 +287,7 @@ export const projects: readonly Project[] = [
       solution:
         "설계 단계에서 주소가 번지 수준까지 정확히 일치할 때만 자동으로 핀을 찍고, 나머지는 지도에 \"위치 확인 중\"으로 두기로 결정했습니다. 구현은 Claude Code가 했습니다. 출시 전 최종 코드 리뷰(별도 Claude 리뷰어)에서 이 규칙을 빠져나가는 구멍 두 개가 나왔습니다. 잘린 주소가 \"일치\"로 판정되는 경우와, 단위가 다른 번지(‘1초메 10’과 ‘1반 10고’)가 같은 문자열로 접히는 경우입니다. 둘 다 회귀 테스트로 막았습니다. 실제 데이터에서 틀린 핀이 나간 사고는 아니었습니다.",
       outcome:
-        "대가는 핀 수였습니다. 첫 수집 때는 148곳 중 80곳에만 핀이 찍혔습니다. 일부는 제가 구글맵으로 직접 확인해 채웠고, 공식 좌표와 국토지리원 좌표가 150m 안에서 일치하면 자동으로 찍는 조건을 더했습니다. 지금은 157곳 모두 핀이 있고 확인 대기는 0건입니다.",
+        "대가는 핀 수였습니다. 첫 수집 때는 148곳 중 80곳에만 핀이 찍혔습니다. 일부는 제가 구글맵으로 직접 확인해 채웠고, 공식 좌표와 국토지리원 좌표가 150m 안에서 일치하면 자동으로 찍는 조건을 더했습니다. 지금은 161곳 모두 핀이 있고 확인 대기는 0건입니다.",
     },
     techStack: [
       { name: "Next.js 16 (App Router · static export)", category: "framework" },
@@ -281,6 +299,9 @@ export const projects: readonly Project[] = [
       { name: "Vitest + Playwright", category: "testing" },
       { name: "GitHub Actions", category: "infra" },
       { name: "Cloudflare Pages", category: "infra" },
+      { name: "Expo SDK 58 + react-native-webview", category: "framework" },
+      { name: "expo-notifications (FCM)", category: "infra" },
+      { name: "Cloudflare Workers + D1", category: "infra" },
       { name: "Claude Code", category: "tooling" },
     ],
     links: {

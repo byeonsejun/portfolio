@@ -25,9 +25,9 @@ export const projects: readonly Project[] = [
     metrics: [
       {
         label: "ADR",
-        value: "63건",
+        value: "64건",
         kind: "measured",
-        note: "0001–0063, 결번 없음",
+        note: "0001–0064, 결번 없음",
       },
       {
         label: "결제",
@@ -51,13 +51,13 @@ export const projects: readonly Project[] = [
         label: "아키텍처",
         value: "FSD 5-레이어",
         kind: "structural",
-        note: "app · widgets 13 · features 20 · entities 10 · shared",
+        note: "app · widgets 13 · features 21 · entities 10 · shared",
       },
       {
         label: "테스트",
-        value: "1,442건",
+        value: "1,608건",
         kind: "measured",
-        note: "178개 파일 · 2026.11 기준",
+        note: "201개 파일 · 2026.12 기준",
       },
       {
         label: "성능 계측",
@@ -346,7 +346,7 @@ export const projects: readonly Project[] = [
         kind: "structural",
         note: "동일 /api 계약 공유",
       },
-      { label: "ADR", value: "5건", kind: "measured" },
+      { label: "ADR", value: "7건", kind: "measured" },
     ],
     screens: [
       {
@@ -524,9 +524,9 @@ export const projects: readonly Project[] = [
       },
       {
         label: "테스트",
-        value: "235건",
+        value: "294건",
         kind: "measured",
-        note: "단위 123 · DB 통합 33 · Playwright 79 · 금액 위조 · 새로고침 재승인 · 끊긴 요청 재현 · 색별 장바구니 · 방 배치 포함",
+        note: "단위 155 · DB 통합 35 · Playwright 104 · 금액 위조 · 새로고침 재승인 · 끊긴 요청 재현 · 색별 장바구니 · 방 배치 포함",
       },
       {
         label: "색 바꾸기",
@@ -662,9 +662,9 @@ export const projects: readonly Project[] = [
     metrics: [
       {
         label: "테스트",
-        value: "478건",
+        value: "514건",
         kind: "measured",
-        note: "Vitest 5 · 송출 순서 · 재접속 따라잡기 · 스케줄러 누락 · 검증 후 덮어쓰기 · 수집 스크립트 재현 포함 · 2026.11.15",
+        note: "Vitest 5 · 송출 순서 · 재접속 따라잡기 · 스케줄러 누락 · 검증 후 덮어쓰기 · 수집 스크립트 재현 포함 · 2026.12.10",
       },
       {
         label: "고속도로 속도선",

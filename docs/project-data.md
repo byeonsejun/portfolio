@@ -21,12 +21,12 @@
 ### metrics
 | label | value | note |
 |---|---|---|
-| ADR | 63건 | 0001–0063, 결번 없음(0063 은 2026-10-20 추가) |
+| ADR | 64건 | 0001–0064, 결번 없음(0064 는 검색 노출, 2026-12-10 확인) |
 | 결제 | 2-phase | 좌석 선점 → PG 승인 → DB 확정 |
 | 환불 | 3-phase saga | 외부 IO를 DB 트랜잭션 밖으로 격리 |
 | 멱등성 | 3중 | Idempotency-Key · RefundJob 게이트 · providerEventId |
-| 아키텍처 | FSD 5-레이어 | app · widgets 13 · features 20 · entities 10 · shared |
-| 테스트 | 1,442건 | 178개 파일 · 2026.11 기준(`npx vitest run`, origin/main `8ef9f17`, 2026-11-15). 2026.10 엔 1,417건 · 176개 파일 |
+| 아키텍처 | FSD 5-레이어 | app · widgets 13 · features 21 · entities 10 · shared |
+| 테스트 | 1,608건 | 201개 파일 · 2026.12 기준(`npx vitest run` 모두 통과, origin/main `082922a`, 2026-12-10). 2026.11 엔 1,442건 · 178개 파일(`8ef9f17`), 2026.10 엔 1,417건 · 176개 파일 |
 | 성능 계측 | 자체 RUM | Web Vitals p75 · PostgreSQL percentile_cont |
 
 ### troubleshooting — AI가 찾은 1등 가중치를 운영에 넣지 않은 이유
@@ -193,7 +193,7 @@ GitHub 예약 실행이 몇 시간, 다음 날까지 늦게 돌면서 그날 회
 | Accessibility | 96 | | Lighthouse |
 | POI | 2,608건 | | 한 · 영 · 일 · 중(간체) |
 | 플랫폼 | Web + Native | | 동일 /api 계약 공유 |
-| ADR | 5건 | | |
+| ADR | 7건 | | 0001–0007. 0006 검색 노출 · 0007 유료 외부 API 호출 보호(origin/main `da1c48a`, 2026-12-10) |
 
 ### troubleshooting — 응답에 이미지를 담지 않는 설계와 비교 측정
 
@@ -255,7 +255,7 @@ SHOPPY(React 18 패션 커머스)를 내리고 이 자리에 올렸다(2026-11-0
 | CLS (상품 상세) | 0.003 | 0.373 | `/products/ember-sofa`, 같은 조건. 3D 영역 `dynamic()` 의 loading 에 같은 크기 자리를 줌. Performance 0.22 → 0.71 |
 | 쇼룸 fps | 59.6 | | M1 · Chromium(WebGPU) · `?tier=2&adaptive=off` · 1440×900 · 41단계 스크롤 · 하위 10% 59 · 최저 55 |
 | 3D 모델 | 20개 · 33MB | | `public/models/manifest.json` 합계. 1k 는 전부 2MB 이하(캔들 홀더만 텍스처 512로 줄임) |
-| 테스트 | 235건 | | 2026-11-15 재측정, origin/main `4de65d5`. `npm run test:unit` 단위 123 · `npm run test:db` 통합 33(목록 기준, 실행은 DB 필요) · `npm run test:e2e` 79(`--list`). 이전 212건(109 · 28 · 75, 커밋 `74fadae`, 2026-11-04 (미뤄 둔 문제 정리 후 158건 · 2차 배포 때 140건 · 1차 때 56건) |
+| 테스트 | 294건 | | 2026-12-10 재측정, origin/main `48a675e`. 단위 155(실행해 모두 통과) · DB 통합 35(목록 기준, 실행은 DB 필요) · E2E 104(`--list`). 이전 235건(2026-11-15, origin/main `4de65d5`. `npm run test:unit` 단위 123 · `npm run test:db` 통합 33(목록 기준, 실행은 DB 필요) · `npm run test:e2e` 79(`--list`)). 그 전 212건(109 · 28 · 75, 커밋 `74fadae`, 2026-11-04 (미뤄 둔 문제 정리 후 158건 · 2차 배포 때 140건 · 1차 때 56건) |
 | 색 바꾸기 | 텍스처 한 장에서 천만 | | `src/three/recolor.ts` · 카탈로그 `colors`. 모델 20개 중 14개가 재질 1 · 텍스처 1장이라 부위 교체 불가 → 대표색 거리 가림막 재채색. 7개 가구, (상품, 색) 이 장바구니 · 주문 한 줄(마이그레이션 0003) |
 | 결제 | 서버 재계산 · 승인 1회 | | `src/orders/confirm.ts` · `src/payments/toss.ts`. 금액 불일치 거부(통합 · e2e), 완료 새로고침 재승인 없음(e2e), Idempotency-Key = orderId |
 | 렌더러 | WebGPU → WebGL2 → 이미지 | | `src/three/capability.ts` · `createRenderer.ts` |
@@ -304,7 +304,7 @@ M1에서는 쇼룸 끝까지 최고 단계를 유지했습니다(평균 59.9fps)
 ### metrics
 | label | value | baseline | note |
 |---|---|---|---|
-| 테스트 | 478건 | | `pnpm test`, Test Files 46, 2026-11-15 (커밋 `180bc0e` 기준, 공용 errorCode 테스트 추가. 1차 카드 때 176건) |
+| 테스트 | 514건 | | `vitest run` 모두 통과, Test Files 48, 2026-12-10 (origin/main `08c2a16`, 검색 노출 · /ws 한도 · ITS 글자 정리 · 수집 기록 테스트 추가). 이전 478건(2026-11-15 `180bc0e`), 1차 카드 때 176건 |
 | 고속도로 속도선 | 본선 8,844구간 | | 교통소통 전국 응답 383,618구간 · 75MB 실측. 표준노드링크 본선(CONNECT=0) 21,233구간 중 교통 데이터가 오는 구간. 수집 로그 `traffic ok links=8844` |
 | 지도 타일 재생성 | 5초에 1,500번 → 0 | | 2026-11-14 운영 화면에서 `Worker.prototype.postMessage` 계수, 지도를 가만히 둔 5초: 고치기 전 레이어 갱신 125 · 타일 다시 만들기 1,500 → 배포 뒤 0. `line-dasharray` 는 cross-faded-data-driven 이라 setPaintProperty 마다 소스 reload(MapLibre 6.18 `style_layer.ts`). 커밋 `7c8d5ba` |
 | 지연 재생 | 발생 시각 + 20분 | 처음 + 60분 | 서비스별 월 1,000건일 때 매시 수집 · + 60분. 한도 3,000건 승인(2026-11-13) 뒤 15분 수집(월 2,976건) · DELAY_MINUTES=20, 2,990건에서 정지. 커밋 `c804952` |

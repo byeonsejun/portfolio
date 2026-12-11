@@ -317,22 +317,31 @@ export const projects: readonly Project[] = [
     order: 3,
     cover: {
       src: "/projects/date/01-hero.png",
-      alt: "메인 진입 화면",
+      alt: "날씨에 맞춘 추천 장소와 지도가 함께 보이는 메인 화면",
     },
     metrics: [
       {
-        label: "API 응답",
-        value: "9,935 bytes",
-        baseline: "314,546 bytes",
+        label: "첫 HTML",
+        value: "27KB",
+        baseline: "4.6MB",
         kind: "measured",
         tone: "positive",
-        note: "식당 추천 5건 기준 · base64 내장 방식과의 비교 측정(314,546 대 9,935 bytes)",
+        note: "장소 데이터를 고른 구만 전송 · 압축 전 · 2026.12",
       },
       {
-        label: "Accessibility",
-        value: "96",
+        label: "Performance",
+        value: "91",
+        baseline: "60",
         kind: "measured",
-        note: "Lighthouse",
+        tone: "positive",
+        note: "Lighthouse 12 · 운영 · 모바일 중앙값 · 2026.12",
+      },
+      {
+        label: "테스트",
+        value: "124건",
+        baseline: "52건",
+        kind: "measured",
+        note: "날씨별 추천 시나리오 포함 · 2026.12",
       },
       {
         label: "POI",
@@ -346,13 +355,18 @@ export const projects: readonly Project[] = [
         kind: "structural",
         note: "동일 /api 계약 공유",
       },
-      { label: "ADR", value: "7건", kind: "measured" },
+      { label: "ADR", value: "9건", kind: "measured" },
     ],
     screens: [
       {
         kind: "video",
         src: "/projects/date/02-location-change.mp4",
         caption: "지역 변경 동작",
+      },
+      {
+        kind: "video",
+        src: "/projects/date/03-weather-recommend.mp4",
+        caption: "날씨 탭을 바꾸면 그날 예보에 맞춰 추천이 바뀜",
       },
       {
         kind: "video",
@@ -384,20 +398,21 @@ export const projects: readonly Project[] = [
       },
     ],
     troubleshooting: {
-      title: "응답에 이미지를 담지 않는 설계와 비교 측정",
+      title: "구 하나를 보여 주려고 서울 전체를 보내고 있었다",
       situation:
-        "식당 추천 API는 장소 사진을 함께 내려줘야 했습니다. 사진을 응답에 직접 담으면 목록 하나 여는 데 얼마가 오가는지 확인할 필요가 있었습니다.",
+        "첫 화면 HTML이 4.6MB였습니다. 모바일 Lighthouse 성능은 60점이었고, 지도에는 눌러도 열리지 않는 장소가 58곳 있었습니다.",
       cause:
-        "사진을 base64로 인코딩해 JSON 안에 넣으면 원본보다 약 33% 커지는 데다, 응답 전체가 하나의 JSON이라 이미지가 다 도착할 때까지 목록을 그릴 수 없습니다.",
+        "화면은 한 번에 구 하나만 보여 주는데, 25개 구의 장소 데이터를 서버에서 모두 읽어 클라이언트 컴포넌트에 통째로 넘기고 있었습니다. 열리지 않는 장소는 마커를 위도 하나로 구분해서 생긴 문제였습니다. 위도가 같으면 먼저 찾은 곳만 열렸습니다.",
       solution:
-        "응답에는 이미지 URL만 담고, 실제 이미지는 브라우저가 별도로 받아가게 했습니다. 텍스트 정보가 먼저 도착해 목록이 즉시 그려지고, 이미지는 뒤따라 채워집니다.",
+        "25개 구의 응답을 빌드할 때 정적 파일로 나눠 두고, 고른 구만 받게 했습니다. 장소마다 고유한 id를 주고, 좌표가 같은 곳은 마커 하나로 묶어 목록에서 고르게 했습니다. 바꾸기 전후의 장소 3,181건을 대조해 빠진 데이터가 없는지 확인했습니다.",
       outcome:
-        "base64 내장 방식과의 비교 측정(314,546 대 9,935 bytes)에서 96.84% 작았습니다. 이미지 로딩이 목록 렌더를 막지 않는 구조입니다.",
+        "첫 HTML은 27KB가 됐고, 운영 사이트의 모바일 성능은 60점에서 91점으로, LCP는 6.6초에서 3.2초로 좋아졌습니다. 열리지 않던 58곳도 모두 열립니다.",
     },
     techStack: [
       { name: "Next.js 16 (App Router)", category: "framework" },
       { name: "TypeScript (strict)", category: "language" },
       { name: "Zustand", category: "state" },
+      { name: "SWR", category: "data" },
       { name: "Google Maps API", category: "data" },
       { name: "OpenWeather API", category: "data" },
       { name: "Vercel", category: "infra" },

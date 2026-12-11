@@ -45,5 +45,5 @@ text{font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-seri
 <g><rect x="476" y="46" width="156" height="56" rx="8" class="bx tf"/><text class="t14 tt" x="554" y="64" text-anchor="middle" dominant-baseline="central">외부 API</text><text class="t12 tsb" x="554" y="84" text-anchor="middle" dominant-baseline="central">Maps · OpenWeather</text></g>
 <g><rect x="476" y="130" width="156" height="56" rx="8" class="bx tf"/><text class="t14 tt" x="554" y="148" text-anchor="middle" dominant-baseline="central">정적 POI</text><text class="t12 tsb" x="554" y="168" text-anchor="middle" dominant-baseline="central">2,608건 · 4개 언어</text></g>
 <path d="M474 116 L458 116 L458 158 L474 158" class="ln" marker-end="url(#ah-seoul-bff)"/>
-<g><rect x="180" y="220" width="320" height="56" rx="8" class="bx af"/><text class="t14 at" x="340" y="238" text-anchor="middle" dominant-baseline="central">응답 페이로드 314KB → 9.9KB</text><text class="t12 asb" x="340" y="258" text-anchor="middle" dominant-baseline="central">base64 내장 대신 URL 반환</text></g>
+<g><rect x="180" y="220" width="320" height="56" rx="8" class="bx af"/><text class="t14 at" x="340" y="238" text-anchor="middle" dominant-baseline="central">첫 HTML 4.6MB → 27KB</text><text class="t12 asb" x="340" y="258" text-anchor="middle" dominant-baseline="central">고른 구의 장소만 전송</text></g>
 </svg>

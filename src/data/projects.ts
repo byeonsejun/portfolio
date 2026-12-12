@@ -511,11 +511,11 @@ export const projects: readonly Project[] = [
     metrics: [
       {
         label: "모바일 LCP (홈)",
-        value: "5.8s",
+        value: "2.3s",
         baseline: "16.2s",
         kind: "measured",
         tone: "positive",
-        note: "3D 초기화를 load 뒤 유휴 시간으로 · TBT 9,750ms → 910ms · Lighthouse 12 모바일 · 2026.11.02",
+        note: "3D 초기화와 three.js 받기를 load 뒤 유휴 시간으로 · 운영 5회 중앙값(2.3~2.5s), 처음 16.2s 는 로컬 · TBT 9,750ms → 330ms · Lighthouse 12 모바일 · 2026.12.12",
       },
       {
         label: "CLS (상품 상세)",

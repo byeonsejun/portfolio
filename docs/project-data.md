@@ -258,7 +258,7 @@ SHOPPY(React 18 패션 커머스)를 내리고 이 자리에 올렸다(2026-11-0
 ### metrics
 | label | value | baseline | note |
 |---|---|---|---|
-| 모바일 LCP (홈) | 5.8s | 16.2s | Lighthouse 12 모바일 프리셋(시뮬레이션), 로컬 `next start`. 3D 초기화를 `load` + `requestIdleCallback` 뒤로. TBT 9,750ms → 910ms. LCP 요소는 h1, 실측 분해는 TTFB 60ms + 렌더 지연 104ms |
+| 모바일 LCP (홈) | 2.3s | 16.2s | 2026-12-12 운영(lumen-showroom.vercel.app) Lighthouse 12.8.2 모바일 프리셋 5회: LCP 2.5 · 2.3 · 2.3 · 2.5 · 2.3s, TBT 270~640ms(중앙값 330), CLS 0, Performance 78~93(중앙값 90). 16.2s 는 2026-11-02 로컬 `next start` 첫 측정. 중간값 5.8s(로컬, 3D 초기화를 `load` + `requestIdleCallback` 뒤로, TBT 910ms) 뒤 three.js 청크 받기도 load 뒤로 옮김(README 7장). LCP 요소는 h1 |
 | CLS (상품 상세) | 0.003 | 0.373 | `/products/ember-sofa`, 같은 조건. 3D 영역 `dynamic()` 의 loading 에 같은 크기 자리를 줌. Performance 0.22 → 0.71 |
 | 쇼룸 fps | 59.6 | | M1 · Chromium(WebGPU) · `?tier=2&adaptive=off` · 1440×900 · 41단계 스크롤 · 하위 10% 59 · 최저 55 |
 | 3D 모델 | 20개 · 33MB | | `public/models/manifest.json` 합계. 1k 는 전부 2MB 이하(캔들 홀더만 텍스처 512로 줄임) |
